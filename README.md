@@ -1,0 +1,2 @@
+# WEDEC-1
+Learning GIT AND GITHUB

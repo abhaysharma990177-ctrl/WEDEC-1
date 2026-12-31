@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Shop</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;        /* smooth scrolling on menu click */
+    scroll-padding-top: 70px;       /* so the header does not cover headings */
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f3efe9;
+    color: #4a443d;
+    line-height: 1.6;
+}
+
+/* Header */
+header {
+    position: sticky;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 12px 40px;
+    background-color: #fbf9f5;
+    border-bottom: 1px solid #ddd5c8;
+}
+
+nav a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #4a443d;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s;
+}
+
+nav a:hover {
+    border-bottom-color: #4a443d;
+}
+
+/* Sections */
+section {
+    padding: 50px 40px;
+    text-align: center;
+}
+
+section h2 {
+    margin-bottom: 25px;
+}
+
+#home {
+    padding: 90px 20px;
+    color: #fbf9f5;
+    background-color: #8c8579;      /* shows if the photo is missing */
+    background-image: linear-gradient(rgba(40, 35, 30, 0.45), rgba(40, 35, 30, 0.45)),
+                      url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjUyMCIgdmlld0JveD0iMCAwIDE2MDAgNTIwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBzbGljZSI+PHJlY3Qgd2lkdGg9IjE2MDAiIGhlaWdodD0iNTIwIiBmaWxsPSIjYzliYmE2Ii8+PHJlY3QgeD0iNDAiIHk9IjIzMCIgd2lkdGg9IjM2MCIgaGVpZ2h0PSIxNCIgZmlsbD0iIzhhNmQ1MiIvPjxyZWN0IHg9IjEyMDAiIHk9IjIzMCIgd2lkdGg9IjM2MCIgaGVpZ2h0PSIxNCIgZmlsbD0iIzhhNmQ1MiIvPjxyZWN0IHg9IjQwIiB5PSI0ODAiIHdpZHRoPSIzNjAiIGhlaWdodD0iMTQiIGZpbGw9IiM4YTZkNTIiLz48cmVjdCB4PSIxMjAwIiB5PSI0ODAiIHdpZHRoPSIzNjAiIGhlaWdodD0iMTQiIGZpbGw9IiM4YTZkNTIiLz48cGF0aCBkPSJNMTIwIDE3MHEtNzAtMjAtNTUtOTBxNTUgMTAgNTUgOTBxMC05MCA0NS0xMjBxMzUgNzAtNDUgMTIwIiBmaWxsPSIjN2Q4NDY4Ii8+PHBhdGggZD0iTTg1IDE2NWg3MGwtMTIgNjVoLTQ2eiIgZmlsbD0iI2IwODk2OCIvPjxyZWN0IHg9IjIzMCIgeT0iMTMwIiB3aWR0aD0iMjIiIGhlaWdodD0iMTAwIiBmaWxsPSIjN2Q4NDY4Ii8+PHJlY3QgeD0iMjU3IiB5PSIxMTAiIHdpZHRoPSIyMiIgaGVpZ2h0PSIxMjAiIGZpbGw9IiNmYmY5ZjUiLz48cmVjdCB4PSIyODQiIHk9IjE0MCIgd2lkdGg9IjIyIiBoZWlnaHQ9IjkwIiBmaWxsPSIjYjA4OTY4Ii8+PHJlY3QgeD0iMzExIiB5PSIxMjAiIHdpZHRoPSIyMiIgaGVpZ2h0PSIxMTAiIGZpbGw9IiM0YTQ0M2QiLz48cGF0aCBkPSJNMTI2MiAxMzV2LTE1YTIzIDIzIDAgMCAxIDQ2IDB2MTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRhNDQzZCIgc3Ryb2tlLXdpZHRoPSI3Ii8+PHJlY3QgeD0iMTI0MCIgeT0iMTMwIiB3aWR0aD0iOTAiIGhlaWdodD0iMTAwIiByeD0iNiIgZmlsbD0iI2IwODk2OCIvPjxwYXRoIGQ9Ik0xNDgwIDE3MHEtNzAtMjAtNTUtOTBxNTUgMTAgNTUgOTBxMC05MCA0NS0xMjBxMzUgNzAtNDUgMTIwIiBmaWxsPSIjN2Q4NDY4Ii8+PHBhdGggZD0iTTE0NDUgMTY1aDcwbC0xMiA2NWgtNDZ6IiBmaWxsPSIjYjA4OTY4Ii8+PHBhdGggZD0iTTkyIDM4NXYtMTVhMjMgMjMgMCAwIDEgNDYgMHYxNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGE0NDNkIiBzdHJva2Utd2lkdGg9IjciLz48cmVjdCB4PSI3MCIgeT0iMzgwIiB3aWR0aD0iOTAiIGhlaWdodD0iMTAwIiByeD0iNiIgZmlsbD0iIzdkODQ2OCIvPjxwYXRoIGQ9Ik0yMTIgMzg1di0xNWEyMyAyMyAwIDAgMSA0NiAwdjE1IiBmaWxsPSJub25lIiBzdHJva2U9IiM0YTQ0M2QiIHN0cm9rZS13aWR0aD0iNyIvPjxyZWN0IHg9IjE5MCIgeT0iMzgwIiB3aWR0aD0iOTAiIGhlaWdodD0iMTAwIiByeD0iNiIgZmlsbD0iI2IwODk2OCIvPjxyZWN0IHg9IjEyNDAiIHk9IjM4MCIgd2lkdGg9IjIyIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzdkODQ2OCIvPjxyZWN0IHg9IjEyNjciIHk9IjM2MCIgd2lkdGg9IjIyIiBoZWlnaHQ9IjEyMCIgZmlsbD0iI2ZiZjlmNSIvPjxyZWN0IHg9IjEyOTQiIHk9IjM5MCIgd2lkdGg9IjIyIiBoZWlnaHQ9IjkwIiBmaWxsPSIjYjA4OTY4Ii8+PHJlY3QgeD0iMTMyMSIgeT0iMzcwIiB3aWR0aD0iMjIiIGhlaWdodD0iMTEwIiBmaWxsPSIjNGE0NDNkIi8+PHBhdGggZD0iTTE0NzAgNDIwcS03MC0yMC01NS05MHE1NSAxMCA1NSA5MHEwLTkwIDQ1LTEyMHEzNSA3MC00NSAxMjAiIGZpbGw9IiM3ZDg0NjgiLz48cGF0aCBkPSJNMTQzNSA0MTVoNzBsLTEyIDY1aC00NnoiIGZpbGw9IiNiMDg5NjgiLz48L3N2Zz4=");
+    background-size: cover;
+    background-position: center;
+    animation: fadeIn 1s ease;
+}
+
+#home p {
+    margin: 10px 0 25px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Buttons */
+.btn,
+button {
+    display: inline-block;
+    padding: 9px 22px;
+    background-color: #4a443d;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn:hover,
+button:hover {
+    background-color: #6f7560;
+}
+
+.btn:active,
+button:active {
+    transform: scale(0.95);
+}
+
+/* Product cards */
+.product-list {
+    max-width: 780px;               /* 3 cards in a row */
+    margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card {
+    width: 230px;
+    padding: 20px;
+    background-color: #fbf9f5;
+    border: 1px solid #ddd5c8;
+    border-radius: 6px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;              /* crops photo without stretching */
+    background-color: #e6e0d6;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.price {
+    margin-bottom: 12px;
+    color: #7a7268;
+}
+
+/* Contact form */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 400px;
+    margin: auto;
+}
+
+input,
+textarea {
+    padding: 10px;
+    border: 1px solid #cfc6b8;
+    border-radius: 4px;
+    font-family: inherit;
+    transition: border-color 0.3s;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #4a443d;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    border-top: 1px solid #ddd5c8;
+    background-color: #fbf9f5;
+}
+
+/* For mobile screens */
+@media (max-width: 600px) {
+    header {
+        justify-content: center;
+        padding: 10px;
+    }
+
+    nav a {
+        margin: 0 8px;
+    }
+
+    html {
+        scroll-padding-top: 100px;
+    }
+
+    section {
+        padding: 40px 20px;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <!-- Navigation bar -->
+    <header>
+        <h2>My Shop</h2>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#products">Products</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Home section -->
+    <section id="home">
+        <h1>Welcome to My Shop</h1>
+        <p>Simple things for everyday use, at student friendly prices.</p>
+        <a href="#products" class="btn">Shop Now</a>
+    </section>
+
+    <!-- Products section -->
+    <section id="products">
+        <h2>Our Products</h2>
+
+        <div class="product-list">
+            <div class="card">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMzIwIiB2aWV3Qm94PSIwIDAgNDAwIDMyMCIgPjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMzIwIiBmaWxsPSIjZTZlMGQ2Ii8+PGVsbGlwc2UgY3g9IjIwMCIgY3k9IjI3OCIgcng9IjExNSIgcnk9IjEyIiBmaWxsPSIjY2ZjNmI4Ii8+PHBhdGggZD0iTTEwNSAxODVWMTUwYTk1IDk1IDAgMCAxIDE5MCAwdjM1IiBmaWxsPSJub25lIiBzdHJva2U9IiM0YTQ0M2QiIHN0cm9rZS13aWR0aD0iMjAiLz48cmVjdCB4PSI3OCIgeT0iMTY1IiB3aWR0aD0iNjIiIGhlaWdodD0iMTA1IiByeD0iMjgiIGZpbGw9IiM3ZDg0NjgiLz48cmVjdCB4PSIyNjAiIHk9IjE2NSIgd2lkdGg9IjYyIiBoZWlnaHQ9IjEwNSIgcng9IjI4IiBmaWxsPSIjN2Q4NDY4Ii8+PHJlY3QgeD0iMTI1IiB5PSIxNzUiIHdpZHRoPSIyMiIgaGVpZ2h0PSI4NSIgcng9IjEwIiBmaWxsPSIjNGE0NDNkIi8+PHJlY3QgeD0iMjUzIiB5PSIxNzUiIHdpZHRoPSIyMiIgaGVpZ2h0PSI4NSIgcng9IjEwIiBmaWxsPSIjNGE0NDNkIi8+PC9zdmc+" alt="Headphones">
+                <h3>Headphones</h3>
+                <p class="price">₹799</p>
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="card">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMzIwIiB2aWV3Qm94PSIwIDAgNDAwIDMyMCIgPjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMzIwIiBmaWxsPSIjZTZlMGQ2Ii8+PGVsbGlwc2UgY3g9IjIwMCIgY3k9IjI3OCIgcng9IjExNSIgcnk9IjEyIiBmaWxsPSIjY2ZjNmI4Ii8+PHJlY3QgeD0iMTY1IiB5PSIzNSIgd2lkdGg9IjcwIiBoZWlnaHQ9IjI0MCIgcng9IjE4IiBmaWxsPSIjYjA4OTY4Ii8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMTU1IiByPSI3OCIgZmlsbD0iIzRhNDQzZCIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjE1NSIgcj0iNjQiIGZpbGw9IiNmYmY5ZjUiLz48cGF0aCBkPSJNMjAwIDEwOHY0N2wzMyAyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGE0NDNkIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxyZWN0IHg9IjI3NiIgeT0iMTQ1IiB3aWR0aD0iMTIiIGhlaWdodD0iMjIiIHJ4PSI0IiBmaWxsPSIjNGE0NDNkIi8+PC9zdmc+" alt="Watch">
+                <h3>Watch</h3>
+                <p class="price">₹1199</p>
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="card">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMzIwIiB2aWV3Qm94PSIwIDAgNDAwIDMyMCIgPjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMzIwIiBmaWxsPSIjZTZlMGQ2Ii8+PGVsbGlwc2UgY3g9IjIwMCIgY3k9IjI3OCIgcng9IjExNSIgcnk9IjEyIiBmaWxsPSIjY2ZjNmI4Ii8+PHBhdGggZD0iTTE2NSA3NXYtMTBhMzUgMzUgMCAwIDEgNzAgMHYxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGE0NDNkIiBzdHJva2Utd2lkdGg9IjE0Ii8+PHJlY3QgeD0iMTA4IiB5PSI3MCIgd2lkdGg9IjE4NCIgaGVpZ2h0PSIyMDUiIHJ4PSI2MCIgZmlsbD0iIzdkODQ2OCIvPjxyZWN0IHg9IjEzMiIgeT0iMTcwIiB3aWR0aD0iMTM2IiBoZWlnaHQ9Ijg1IiByeD0iMTgiIGZpbGw9IiM2YTcwNTciLz48cGF0aCBkPSJNMTUwIDE5MGgxMDAiIHN0cm9rZT0iI2ZiZjlmNSIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTQ1IDEyNXE1NS0yOCAxMTAgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGE0NDNkIiBzdHJva2Utd2lkdGg9IjYiLz48L3N2Zz4=" alt="Backpack">
+                <h3>Backpack</h3>
+                <p class="price">₹899</p>
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="card">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMzIwIiB2aWV3Qm94PSIwIDAgNDAwIDMyMCIgPjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMzIwIiBmaWxsPSIjZTZlMGQ2Ii8+PGVsbGlwc2UgY3g9IjIwMCIgY3k9IjI3OCIgcng9IjExNSIgcnk9IjEyIiBmaWxsPSIjY2ZjNmI4Ii8+PHBhdGggZD0iTTcwIDI0NVYxMzBxMzUgMjUgNzAgMGwzMCA0NXE1MCAzMCAxMzUgNDBxMzUgOCAzMCA0MHoiIGZpbGw9IiNiMDg5NjgiLz48cGF0aCBkPSJNNjggMjQwaDI2OHEyIDMwLTI4IDMwSDkwcS0yNCAwLTIyLTMweiIgZmlsbD0iI2ZiZjlmNSIvPjxwYXRoIGQ9Ik0xNjUgMTgwbDMwLTIwTTE4OCAxOTRsMzAtMjBNMjEyIDIwNWwyOC0xOSIgc3Ryb2tlPSIjZmJmOWY1IiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==" alt="Shoes">
+                <h3>Shoes</h3>
+                <p class="price">₹1499</p>
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="card">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMzIwIiB2aWV3Qm94PSIwIDAgNDAwIDMyMCIgPjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMzIwIiBmaWxsPSIjZTZlMGQ2Ii8+PGVsbGlwc2UgY3g9IjIwMCIgY3k9IjI3OCIgcng9IjExNSIgcnk9IjEyIiBmaWxsPSIjY2ZjNmI4Ii8+PHJlY3QgeD0iMTM1IiB5PSI1NSIgd2lkdGg9IjE2NSIgaGVpZ2h0PSIyMTUiIHJ4PSIxMCIgZmlsbD0iI2IwODk2OCIvPjxyZWN0IHg9IjExMCIgeT0iNzAiIHdpZHRoPSIxNjUiIGhlaWdodD0iMjA1IiByeD0iMTAiIGZpbGw9IiM3ZDg0NjgiLz48cmVjdCB4PSIxNDUiIHk9IjEwNSIgd2lkdGg9IjEwMCIgaGVpZ2h0PSI0MiIgcng9IjUiIGZpbGw9IiNmYmY5ZjUiLz48cGF0aCBkPSJNMTYwIDEyNmg3MCIgc3Ryb2tlPSIjNGE0NDNkIiBzdHJva2Utd2lkdGg9IjUiLz48cmVjdCB4PSIxMDAiIHk9IjkwIiB3aWR0aD0iMjgiIGhlaWdodD0iOSIgcng9IjQiIGZpbGw9IiM0YTQ0M2QiLz48cmVjdCB4PSIxMDAiIHk9IjExNCIgd2lkdGg9IjI4IiBoZWlnaHQ9IjkiIHJ4PSI0IiBmaWxsPSIjNGE0NDNkIi8+PHJlY3QgeD0iMTAwIiB5PSIxMzgiIHdpZHRoPSIyOCIgaGVpZ2h0PSI5IiByeD0iNCIgZmlsbD0iIzRhNDQzZCIvPjxyZWN0IHg9IjEwMCIgeT0iMTYyIiB3aWR0aD0iMjgiIGhlaWdodD0iOSIgcng9IjQiIGZpbGw9IiM0YTQ0M2QiLz48cmVjdCB4PSIxMDAiIHk9IjE4NiIgd2lkdGg9IjI4IiBoZWlnaHQ9IjkiIHJ4PSI0IiBmaWxsPSIjNGE0NDNkIi8+PHJlY3QgeD0iMTAwIiB5PSIyMTAiIHdpZHRoPSIyOCIgaGVpZ2h0PSI5IiByeD0iNCIgZmlsbD0iIzRhNDQzZCIvPjxyZWN0IHg9IjEwMCIgeT0iMjM0IiB3aWR0aD0iMjgiIGhlaWdodD0iOSIgcng9IjQiIGZpbGw9IiM0YTQ0M2QiLz48cmVjdCB4PSIxMDAiIHk9IjI1OCIgd2lkdGg9IjI4IiBoZWlnaHQ9IjkiIHJ4PSI0IiBmaWxsPSIjNGE0NDNkIi8+PC9zdmc+" alt="Notebook set">
+                <h3>Notebook Set</h3>
+                <p class="price">₹249</p>
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="card">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMzIwIiB2aWV3Qm94PSIwIDAgNDAwIDMyMCIgPjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMzIwIiBmaWxsPSIjZTZlMGQ2Ii8+PGVsbGlwc2UgY3g9IjIwMCIgY3k9IjI3OCIgcng9IjExNSIgcnk9IjEyIiBmaWxsPSIjY2ZjNmI4Ii8+PHBhdGggZD0iTTI2MiAxNTVoMjBhNDIgNDIgMCAwIDEgMCA4NGgtMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2IwODk2OCIgc3Ryb2tlLXdpZHRoPSIyMCIvPjxwYXRoIGQ9Ik0xMTIgMTI1aDE2MHYxMTVxMCAzNS0zNSAzNWgtOTBxLTM1IDAtMzUtMzV6IiBmaWxsPSIjYjA4OTY4Ii8+PGVsbGlwc2UgY3g9IjE5MiIgY3k9IjEyNSIgcng9IjgwIiByeT0iMTMiIGZpbGw9IiM0YTQ0M2QiLz48cGF0aCBkPSJNMTY1IDk1cS0xOC0yMiAwLTQ1TTIwNSA5NXEtMTgtMjIgMC00NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTg5ZThmIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==" alt="Coffee mug">
+                <h3>Coffee Mug</h3>
+                <p class="price">₹199</p>
+                <button>Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About section -->
+    <section id="about">
+        <h2>About Us</h2>
+        <p>My Shop is a small online store made as a college project.
+           We sell basic items that students use daily.</p>
+    </section>
+
+    <!-- Contact section -->
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <form>
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea rows="4" placeholder="Your Message" required></textarea>
+            <button type="submit">Send</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 My Shop</p>
+    </footer>
+
+</body>
+</html>

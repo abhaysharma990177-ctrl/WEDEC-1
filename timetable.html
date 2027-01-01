@@ -4,10 +4,17 @@
     <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>College Timetable</title>
+<style>
+  table { border-collapse: collapse; }
+  th, td { border: 1px solid #333; text-align: center; }
+  .main { margin: auto; }
+  .main th, .main td { padding: 8px; }
+  .lab th, .lab td { padding: 5px; }
+</style>
 </head>
 <body>
 
-<table border="1" align="center" cellpadding="8" cellspacing="0">
+<table class="main">
 <caption>College Timetable - CSE Department</caption>
 <tr>
   <th>Day / Time</th>
@@ -46,7 +53,7 @@
   <td>Computer Networks</td>
   <td colspan="2">
     <!-- Nested Table Example -->
-    <table border="1" cellpadding="5" cellspacing="0">
+    <table class="lab">
       <tr><th colspan="2">Lab Details</th></tr>
       <tr><td>Batch A</td><td>DBMS Lab</td></tr>
       <tr><td>Batch B</td><td>OS Lab</td></tr>

@@ -41,6 +41,11 @@ nav a:hover {
     border-bottom-color: #4a443d;
 }
 
+#cart {
+    margin-left: 20px;
+    font-weight: bold;
+}
+
 /* Sections */
 section {
     padding: 50px 40px;

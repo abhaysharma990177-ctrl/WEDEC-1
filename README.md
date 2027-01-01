@@ -32,4 +32,4 @@ Open `index.html` in a web browser.
 | [news.html](news.html) | News website |
 | [curriculum.html](curriculum.html) | Course curriculum |
 | [timetable.html](timetable.html) | College timetable |
-| [shop.html](shop.html) | Shop project |
+| [project of ecommerce.html](project%20of%20ecommerce.html) | Shop project |
